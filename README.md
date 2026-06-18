@@ -76,3 +76,7 @@ pytest
 - FastAPI validation and OpenAPI generation
 - separation between endpoint logic and scoring logic
 - reliable automated tests for success, validation, OpenAPI, and docs behavior
+
+## License
+
+MIT
