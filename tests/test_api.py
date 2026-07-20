@@ -77,6 +77,22 @@ async def test_predict_rejects_invalid_payload() -> None:
 
 
 @pytest.mark.anyio
+async def test_predict_rejects_blank_customer_id() -> None:
+    response = await post_prediction(
+        {
+            "customer_id": "   ",
+            "tenure_months": 12,
+            "monthly_spend": 200,
+            "support_tickets_last_90_days": 1,
+            "contract_type": "annual",
+            "late_payments_last_year": 0,
+        }
+    )
+
+    assert response.status_code == 422
+
+
+@pytest.mark.anyio
 async def test_openapi_schema_exposes_predict_endpoint() -> None:
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://testserver") as client:

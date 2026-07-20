@@ -22,6 +22,7 @@ class PredictionRequest(BaseModel):
         ...,
         min_length=3,
         max_length=40,
+        pattern=r".*\S.*",
         examples=["cust_12345"],
     )
     tenure_months: int = Field(
